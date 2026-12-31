@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AOPAO A.C. | Asociación de Oriundos Posesionarios de Azoyatla de Ocampo</title>
+    <meta name="description" content="Página oficial de la Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C. (AOPAO A.C.), Mineral de la Reforma, Hidalgo.">
+
+    <!-- Google Fonts: Playfair Display (Títulos) e Inter (Cuerpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración de paleta institucional y tipografías -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bosque: '#1E3F20',
+                        pino: '#2F5D34',
+                        dorado: '#B89242',
+                        'dorado-claro': '#D4B46A',
+                        crema: '#FAF8F3',
+                        'crema-oscuro': '#F0ECE1',
+                        carbon: '#2B2B28',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-crema text-carbon font-sans antialiased selection:bg-bosque selection:text-crema">
+
+    <!-- =================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN FIJA (STICKY)                                   -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 bg-bosque/95 backdrop-blur-md border-b border-dorado/40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Escudo SVG y Siglas -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- Escudo Institucional AOPAO A.C. -->
+                    <svg class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo AOPAO A.C.">
+                        <!-- Aro exterior dorado -->
+                        <circle cx="60" cy="60" r="57" fill="#1E3F20" stroke="#B89242" stroke-width="3"/>
+                        <circle cx="60" cy="60" r="51" fill="none" stroke="#B89242" stroke-width="1" stroke-dasharray="2 2"/>
+                        <!-- Cielo / Amanecer sutil -->
+                        <clipPath id="clipEscudoNav">
+                            <circle cx="60" cy="60" r="48"/>
+                        </clipPath>
+                        <g clip-path="url(#clipEscudoNav)">
+                            <rect x="12" y="12" width="96" height="96" fill="#234825"/>
+                            <!-- Resplandor detrás de cerros -->
+                            <circle cx="60" cy="52" r="26" fill="#B89242" fill-opacity="0.18"/>
+                            <!-- Cerros de Azoyatla -->
+                            <path d="M10 78 L35 50 L58 68 L84 44 L112 78 Z" fill="#2F5D34"/>
+                            <path d="M8 84 L45 58 L75 74 L112 56 L112 95 L8 95 Z" fill="#1E3F20"/>
+                            <!-- Pinos estilizados (izquierda y derecha) -->
+                            <path d="M26 76 L31 61 L36 76 Z M27 69 L31 56 L35 69 Z" fill="#142C16"/>
+                            <path d="M85 74 L90 58 L95 74 Z M86 67 L90 53 L94 67 Z" fill="#142C16"/>
+                            <!-- Maguey estilizado (base izquierda) -->
+                            <path d="M36 88 L30 78 L35 83 L36 74 L38 83 L43 78 L37 88 Z" fill="#B89242" fill-opacity="0.85"/>
+                            <!-- Manantial (ondas de agua al pie) -->
+                            <path d="M24 92 Q42 86 60 92 T96 92" stroke="#FAF8F3" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.85"/>
+                            <path d="M34 98 Q47 94 60 98 T86 98" stroke="#B89242" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+                            <!-- Cruz Blanca al centro -->
+                            <rect x="57.5" y="27" width="5" height="34" rx="1" fill="#FAF8F3"/>
+                            <rect x="47" y="37" width="26" height="5" rx="1" fill="#FAF8F3"/>
+                        </g>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-crema leading-none">AOPAO A.C.</span>
+                        <span class="text-[11px] sm:text-xs text-dorado-claro tracking-widest uppercase mt-1">Azoyatla de Ocampo</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación (Escritorio) -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Navegación principal">
+                    <a href="#inicio" class="px-3 py-2 rounded-lg text-sm font-medium text-crema/90 hover:text-dorado-claro hover:bg-pino/40 transition-colors">Inicio</a>
+                    <a href="#nosotros" class="px-3 py-2 rounded-lg text-sm font-medium text-crema/90 hover:text-dorado-claro hover:bg-pino/40 transition-colors">Nosotros</a>
+                    <a href="#patrimonio" class="px-3 py-2 rounded-lg text-sm font-medium text-crema/90 hover:text-dorado-claro hover:bg-pino/40 transition-colors">Patrimonio</a>
+                    <a href="#avisos" class="px-3 py-2 rounded-lg text-sm font-medium text-crema/90 hover:text-dorado-claro hover:bg-pino/40 transition-colors">Avisos</a>
+                    <a href="#eventos" class="px-3 py-2 rounded-lg text-sm font-medium text-crema/90 hover:text-dorado-claro hover:bg-pino/40 transition-colors">Eventos</a>
+                    <a href="#contacto" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-dorado text-bosque hover:bg-dorado-claro transition-colors shadow-sm">Contacto</a>
+                </nav>
+
+                <!-- Botón Menú Hamburguesa (Móvil) -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-crema hover:text-dorado-claro hover:bg-pino/50 focus:outline-none focus:ring-2 focus:ring-dorado" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <svg id="icon-hamburger" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-bosque border-t border-dorado/30">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#inicio" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-crema hover:bg-pino/50 hover:text-dorado-claro">Inicio</a>
+                <a href="#nosotros" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-crema hover:bg-pino/50 hover:text-dorado-claro">Nosotros</a>
+                <a href="#patrimonio" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-crema hover:bg-pino/50 hover:text-dorado-claro">Patrimonio</a>
+                <a href="#avisos" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-crema hover:bg-pino/50 hover:text-dorado-claro">Avisos</a>
+                <a href="#eventos" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-crema hover:bg-pino/50 hover:text-dorado-claro">Eventos</a>
+                <a href="#contacto" class="mobile-link block px-3 py-3 rounded-lg text-base font-semibold bg-dorado text-bosque text-center mt-2">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================================================================== -->
+        <!-- 2. SECCIÓN HERO (PORTADA SOLEMNE)                                   -->
+        <!-- =================================================================== -->
+        <section id="inicio" class="relative overflow-hidden bg-bosque text-crema pt-16 pb-24 sm:pt-24 sm:pb-32 lg:pt-28 lg:pb-40">
+            <!-- Fondo ilustrativo en SVG inspirado en cerros, pinos y amanecer de Azoyatla -->
+            <div class="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+                <!-- Degradado de amanecer sobrio -->
+                <div class="absolute inset-0 bg-gradient-to-b from-[#152D17] via-bosque to-[#264B29]"></div>
+                <!-- Resplandor dorado del amanecer -->
+                <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[36rem] h-[36rem] rounded-full bg-dorado/15 blur-3xl"></div>
+                <!-- Silueta de cerros y pinos -->
+                <svg class="absolute bottom-0 left-0 w-full h-48 sm:h-64 lg:h-80 object-cover" viewBox="0 0 1440 320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Cerro lejano -->
+                    <path d="M0 220 L210 110 L430 185 L720 75 L1040 165 L1280 95 L1440 150 L1440 320 L0 320 Z" fill="#2F5D34" fill-opacity="0.45"/>
+                    <!-- Cerro intermedio -->
+                    <path d="M0 250 L180 175 L390 230 L640 140 L920 215 L1190 155 L1440 210 L1440 320 L0 320 Z" fill="#1E3F20" fill-opacity="0.8"/>
+                    <!-- Línea sutil dorada en la cresta -->
+                    <path d="M0 250 L180 175 L390 230 L640 140 L920 215 L1190 155 L1440 210" stroke="#B89242" stroke-opacity="0.35" stroke-width="2" fill="none"/>
+                    <!-- Base de transición hacia fondo crema -->
+                    <path d="M0 295 Q360 270 720 295 T1440 295 L1440 320 L0 320 Z" fill="#FAF8F3"/>
+                </svg>
+            </div>
+
+            <!-- Contenido Principal del Hero -->
+            <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Etiqueta de ubicación -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pino/60 border border-dorado/40 text-dorado-claro text-xs sm:text-sm font-medium tracking-wide uppercase mb-6">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>Azoyatla de Ocampo, Mineral de la Reforma, Hidalgo</span>
+                </div>
+
+                <!-- Título Completo -->
+                <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-crema leading-tight">
+                    Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C.
+                </h1>
+
+                <!-- Separador ornamental -->
+                <div class="flex items-center justify-center gap-3 my-6">
+                    <span class="h-px w-12 sm:w-20 bg-dorado/60"></span>
+                    <span class="text-dorado text-sm font-serif tracking-widest uppercase">AOPAO A.C.</span>
+                    <span class="h-px w-12 sm:w-20 bg-dorado/60"></span>
+                </div>
+
+                <!-- Espacio elegante para el Lema Oficial -->
+                <div class="max-w-2xl mx-auto mb-10">
+                    <p class="font-serif italic text-lg sm:text-2xl text-dorado-claro leading-relaxed">
+                        «Por nuestras raíces, nuestra tierra y el futuro de Azoyatla»
+                    </p>
+                    <span class="block text-xs text-crema/60 mt-1.5 tracking-wider uppercase">Lema Institucional</span>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#nosotros" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-dorado text-bosque font-semibold text-base hover:bg-dorado-claro transition-all shadow-lg hover:shadow-xl">
+                        Conoce nuestra labor
+                    </a>
+                    <a href="#avisos" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-crema/10 border border-crema/40 text-crema font-medium text-base hover:bg-crema/20 transition-all">
+                        Ver avisos oficiales
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 3. SECCIÓN "QUIÉNES SOMOS"                                          -->
+        <!-- =================================================================== -->
+        <section id="nosotros" class="py-16 sm:py-24 bg-crema">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Encabezado de sección -->
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-dorado font-semibold text-xs sm:text-sm tracking-widest uppercase">Identidad Institucional</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bosque mt-2">Quiénes Somos</h2>
+                    <div class="w-16 h-1 bg-dorado mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Bloque destacado con el texto oficial de bienvenida -->
+                <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-dorado/25 p-8 sm:p-10 lg:p-12 mb-16 relative">
+                    <div class="absolute top-0 left-8 -translate-y-1/2 bg-bosque text-dorado-claro px-4 py-1 rounded-full text-xs font-semibold tracking-wider uppercase shadow-sm">
+                        Mensaje de Bienvenida
+                    </div>
+                    <p class="font-serif text-lg sm:text-xl text-carbon leading-relaxed text-justify sm:text-center">
+                        "Somos una asociación civil de oriundos y posesionarios de Azoyatla de Ocampo, Mineral de la Reforma, Hidalgo, unidos por el respeto a nuestra historia, tradiciones y la tierra heredada de nuestras familias. Este espacio nace para mantener informada a nuestra comunidad, difundir nuestras actividades y fortalecer los lazos que nos dan identidad. Como nuestros cerros y manantiales, nuestra labor se sostiene en el orgullo por nuestras raíces y en el compromiso firme con el bienestar y el futuro de Azoyatla."
+                    </p>
+                </div>
+
+                <!-- 4 Tarjetas de Ejes de Acción -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                    <!-- Eje 1 -->
+                    <article class="bg-white rounded-2xl p-6 border border-bosque/10 shadow-sm hover:shadow-md hover:border-dorado/40 transition-all flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-bosque/10 text-bosque flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-bosque mb-2">Defensa del Territorio y Patrimonio</h3>
+                        <p class="text-sm text-carbon/80 leading-relaxed">
+                            Velamos por la certeza, el respeto y la integridad de las tierras heredadas por nuestras familias en Azoyatla de Ocampo.
+                        </p>
+                    </article>
+
+                    <!-- Eje 2 -->
+                    <article class="bg-white rounded-2xl p-6 border border-bosque/10 shadow-sm hover:shadow-md hover:border-dorado/40 transition-all flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-bosque/10 text-bosque flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-bosque mb-2">Preservación de Raíces y Tradiciones</h3>
+                        <p class="text-sm text-carbon/80 leading-relaxed">
+                            Honramos la memoria histórica, las costumbres y los valores comunitarios que dan sentido e identidad a las generaciones de oriundos.
+                        </p>
+                    </article>
+
+                    <!-- Eje 3 -->
+                    <article class="bg-white rounded-2xl p-6 border border-bosque/10 shadow-sm hover:shadow-md hover:border-dorado/40 transition-all flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-bosque/10 text-bosque flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-bosque mb-2">Cuidado Ambiental</h3>
+                        <p class="text-sm text-carbon/80 leading-relaxed">
+                            Impulsamos la conservación activa de nuestros cerros, manantiales y flora nativa mediante jornadas de limpieza y reforestación.
+                        </p>
+                    </article>
+
+                    <!-- Eje 4 -->
+                    <article class="bg-white rounded-2xl p-6 border border-bosque/10 shadow-sm hover:shadow-md hover:border-dorado/40 transition-all flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-bosque/10 text-bosque flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-bosque mb-2">Unidad Comunitaria</h3>
+                        <p class="text-sm text-carbon/80 leading-relaxed">
+                            Fomentamos la comunicación transparente, el diálogo respetuoso y la participación organizada de todos los asociados y vecinos.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 4. SECCIÓN "NUESTRA IDENTIDAD Y ENTORNO"                            -->
+        <!-- =================================================================== -->
+        <section id="patrimonio" class="py-16 sm:py-24 bg-bosque text-crema">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-dorado-claro font-semibold text-xs sm:text-sm tracking-widest uppercase">Patrimonio Natural y Simbólico</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crema mt-2">Nuestra Identidad y Entorno</h2>
+                    <p class="text-crema/80 mt-4 text-sm sm:text-base leading-relaxed">
+                        Los elementos que conforman el paisaje de Azoyatla de Ocampo no solo definen nuestra geografía; representan el legado vivo que resguardamos en nuestro escudo y en nuestra labor diaria.
+                    </p>
+                </div>
+
+                <!-- Cuadrícula de Símbolos -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Símbolo 1: Los Cerros -->
+                    <div class="bg-pino/40 border border-dorado/30 rounded-2xl p-6 hover:bg-pino/60 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-dorado/20 text-dorado-claro flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 19l6-11 4 7 3-5 5 9H3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-dorado-claro mb-2">Los Cerros</h3>
+                        <p class="text-sm text-crema/85 leading-relaxed">
+                            Guardianes naturales de Azoyatla de Ocampo, símbolo de firmeza, pertenencia y horizonte compartido por generaciones.
+                        </p>
+                    </div>
+
+                    <!-- Símbolo 2: Los Manantiales -->
+                    <div class="bg-pino/40 border border-dorado/30 rounded-2xl p-6 hover:bg-pino/60 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-dorado/20 text-dorado-claro flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3c-4 5.5-6 8.5-6 11a6 6 0 1012 0c0-2.5-2-5.5-6-11z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-dorado-claro mb-2">Los Manantiales</h3>
+                        <p class="text-sm text-crema/85 leading-relaxed">
+                            Fuente de vida y memoria comunitaria. Su protección es prioridad permanente para asegurar el equilibrio ambiental de la zona.
+                        </p>
+                    </div>
+
+                    <!-- Símbolo 3: Flora Nativa -->
+                    <div class="bg-pino/40 border border-dorado/30 rounded-2xl p-6 hover:bg-pino/60 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-dorado/20 text-dorado-claro flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 22V12m0 0C12 7 7 4 3 4c0 5 3 8 9 8zm0 0c0-5 5-8 9-8 0 5-3 8-9 8z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-dorado-claro mb-2">Flora Nativa</h3>
+                        <p class="text-sm text-crema/85 leading-relaxed">
+                            Magueyes, nopales, pinos y palmas que visten nuestra tierra hidalguense y reflejan la fortaleza y nobleza de nuestro entorno.
+                        </p>
+                    </div>
+
+                    <!-- Símbolo 4: La Cruz Blanca -->
+                    <div class="bg-pino/40 border border-dorado/30 rounded-2xl p-6 hover:bg-pino/60 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-dorado/20 text-dorado-claro flex items-center justify-center mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18M6 9h12"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-xl font-semibold text-dorado-claro mb-2">La Cruz Blanca</h3>
+                        <p class="text-sm text-crema/85 leading-relaxed">
+                            Emblema comunitario al centro de nuestro escudo; punto de encuentro espiritual, respeto mutuo y unión entre las familias.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 5. SECCIÓN INTERACTIVA "AVISOS Y COMUNICADOS OFICIALES"             -->
+        <!-- =================================================================== -->
+        <section id="avisos" class="py-16 sm:py-24 bg-crema">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-dorado font-semibold text-xs sm:text-sm tracking-widest uppercase">Boletín Informativo</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bosque mt-2">Avisos y Comunicados Oficiales</h2>
+                    </div>
+
+                    <!-- Pestañas de Filtro -->
+                    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar avisos por categoría">
+                        <button type="button" data-filter="todos" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-bosque text-crema transition-colors">
+                            Todos
+                        </button>
+                        <button type="button" data-filter="asambleas" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-white text-carbon border border-bosque/15 hover:border-dorado transition-colors">
+                            Asambleas
+                        </button>
+                        <button type="button" data-filter="actividades" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-white text-carbon border border-bosque/15 hover:border-dorado transition-colors">
+                            Actividades
+                        </button>
+                        <button type="button" data-filter="comunidad" class="filter-btn px-4 py-2 rounded-lg text-sm font-medium bg-white text-carbon border border-bosque/15 hover:border-dorado transition-colors">
+                            Comunidad
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contenedor de Tarjetas de Avisos (Renderizado dinámicamente con JS) -->
+                <div id="avisos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Las tarjetas se inyectan desde el script -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 6. SECCIÓN "PRÓXIMAS ACTIVIDADES"                                   -->
+        <!-- =================================================================== -->
+        <section id="eventos" class="py-16 sm:py-24 bg-crema-oscuro/70 border-y border-dorado/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-dorado font-semibold text-xs sm:text-sm tracking-widest uppercase">Agenda Comunitaria</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bosque mt-2">Próximas Actividades</h2>
+                    <p class="text-carbon/75 mt-3 text-sm sm:text-base">
+                        Mantente al tanto de las fechas de reunión, faenas y encuentros organizados por la asociación.
+                    </p>
+                </div>
+
+                <div class="max-w-4xl mx-auto space-y-5">
+                    <!-- Evento 1 -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-bosque/10 shadow-sm flex flex-col sm:flex-row sm:items-center gap-5 hover:border-dorado/50 transition-colors">
+                        <div class="shrink-0 w-20 h-20 rounded-xl bg-bosque text-crema flex flex-col items-center justify-center border-b-4 border-dorado">
+                            <span class="text-xs uppercase tracking-wider text-dorado-claro font-semibold">Ene</span>
+                            <span class="font-serif text-2xl font-bold leading-none mt-0.5">18</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-pino mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-pino/10">Asamblea</span>
+                                <span>• 10:00 hrs</span>
+                                <span>• Auditorio Comunitario de Azoyatla</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-bosque">Primera Asamblea General Ordinaria 2027</h3>
+                            <p class="text-sm text-carbon/80 mt-1">
+                                Presentación del plan anual de trabajo, informe de seguimiento patrimonial y asuntos generales de interés para los asociados.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Evento 2 -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-bosque/10 shadow-sm flex flex-col sm:flex-row sm:items-center gap-5 hover:border-dorado/50 transition-colors">
+                        <div class="shrink-0 w-20 h-20 rounded-xl bg-bosque text-crema flex flex-col items-center justify-center border-b-4 border-dorado">
+                            <span class="text-xs uppercase tracking-wider text-dorado-claro font-semibold">Feb</span>
+                            <span class="font-serif text-2xl font-bold leading-none mt-0.5">01</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-pino mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-pino/10">Cuidado Ambiental</span>
+                                <span>• 08:30 hrs</span>
+                                <span>• Acceso a los Manantiales</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-bosque">Jornada Comunitaria de Limpieza y Mantenimiento</h3>
+                            <p class="text-sm text-carbon/80 mt-1">
+                                Faena voluntaria para la limpieza de senderos, brechas y zona de manantiales. Se recomienda llevar guantes, gorra y agua.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Evento 3 -->
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 border border-bosque/10 shadow-sm flex flex-col sm:flex-row sm:items-center gap-5 hover:border-dorado/50 transition-colors">
+                        <div class="shrink-0 w-20 h-20 rounded-xl bg-bosque text-crema flex flex-col items-center justify-center border-b-4 border-dorado">
+                            <span class="text-xs uppercase tracking-wider text-dorado-claro font-semibold">Feb</span>
+                            <span class="font-serif text-2xl font-bold leading-none mt-0.5">15</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-pino mb-1">
+                                <span class="px-2.5 py-0.5 rounded-full bg-pino/10">Atención a Posesionarios</span>
+                                <span>• 09:00 a 14:00 hrs</span>
+                                <span>• Módulo de Atención AOPAO A.C.</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-bosque">Mesa de Orientación y Actualización de Padrón</h3>
+                            <p class="text-sm text-carbon/80 mt-1">
+                                Recepción de documentos y orientación personalizada para oriundos y posesionarios que deseen actualizar sus datos de contacto.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 7. SECCIÓN "CONTACTO Y ATENCIÓN"                                    -->
+        <!-- =================================================================== -->
+        <section id="contacto" class="py-16 sm:py-24 bg-crema">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-dorado font-semibold text-xs sm:text-sm tracking-widest uppercase">Atención a la Comunidad</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bosque mt-2">Contacto y Atención</h2>
+                    <p class="text-carbon/75 mt-3 text-sm sm:text-base">
+                        ¿Tienes alguna duda, propuesta o solicitud de información? Escríbenos a través de este medio o visítanos en nuestros horarios de atención.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-start">
+                    <!-- Información de Contacto y Redes (2 columnas) -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="bg-bosque text-crema rounded-2xl p-7 sm:p-8 shadow-md border border-dorado/30">
+                            <h3 class="font-serif text-2xl font-bold text-dorado-claro mb-6">Información Institucional</h3>
+
+                            <div class="space-y-5 text-sm">
+                                <div class="flex items-start gap-3.5">
+                                    <svg class="w-5 h-5 text-dorado-claro shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="font-semibold text-crema">Ubicación</p>
+                                        <p class="text-crema/80 mt-0.5">Azoyatla de Ocampo, Mineral de la Reforma, Hidalgo, México.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <svg class="w-5 h-5 text-dorado-claro shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="font-semibold text-crema">Horarios de Atención</p>
+                                        <p class="text-crema/80 mt-0.5">Sábados y Domingos: 9:00 a 14:00 hrs</p>
+                                        <p class="text-crema/70 text-xs mt-0.5">Atención entre semana previa cita.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <svg class="w-5 h-5 text-dorado-claro shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="font-semibold text-crema">Correo Electrónico</p>
+                                        <p class="text-crema/80 mt-0.5">contacto@aopao.org.mx</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Enlace a Página Oficial de Facebook -->
+                            <div class="mt-8 pt-6 border-t border-dorado/30">
+                                <p class="text-xs uppercase tracking-wider text-dorado-claro font-semibold mb-3">Redes Oficiales</p>
+                                <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 w-full justify-center px-4 py-3 rounded-xl bg-pino hover:bg-dorado text-crema hover:text-bosque font-semibold text-sm transition-colors">
+                                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                                    </svg>
+                                    <span>Visitar Página Oficial en Facebook</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de Contacto Funcional (3 columnas) -->
+                    <div class="lg:col-span-3 bg-white rounded-2xl p-7 sm:p-9 shadow-sm border border-bosque/10">
+                        <h3 class="font-serif text-2xl font-bold text-bosque mb-2">Envíanos un mensaje</h3>
+                        <p class="text-sm text-carbon/70 mb-6">Todos los campos marcados con (*) son obligatorios.</p>
+
+                        <!-- Mensaje de confirmación visual (oculto inicialmente) -->
+                        <div id="form-success" class="hidden mb-6 p-4 rounded-xl bg-pino/10 border border-pino/30 text-bosque flex items-start gap-3" role="status">
+                            <svg class="w-5 h-5 text-pino shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <div class="text-sm">
+                                <p class="font-semibold">¡Mensaje recibido correctamente!</p>
+                                <p class="text-carbon/80 mt-0.5">Gracias por comunicarte con la AOPAO A.C. La mesa directiva atenderá tu consulta a la brevedad.</p>
+                            </div>
+                        </div>
+
+                        <!-- Mensaje de error visual -->
+                        <div id="form-error" class="hidden mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm" role="alert">
+                            Por favor, completa todos los campos obligatorios correctamente antes de enviar.
+                        </div>
+
+                        <form id="contact-form" novalidate class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nombre" class="block text-sm font-medium text-carbon mb-1.5">Nombre completo *</label>
+                                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. Juan Pérez Hernández" class="w-full px-4 py-3 rounded-xl border border-bosque/20 bg-crema/40 text-carbon text-sm focus:outline-none focus:ring-2 focus:ring-dorado focus:border-dorado transition-colors">
+                                </div>
+                                <div>
+                                    <label for="contacto-dato" class="block text-sm font-medium text-carbon mb-1.5">Teléfono o correo electrónico *</label>
+                                    <input type="text" id="contacto-dato" name="contacto" required placeholder="Ej. 771 000 0000 o correo@ejemplo.com" class="w-full px-4 py-3 rounded-xl border border-bosque/20 bg-crema/40 text-carbon text-sm focus:outline-none focus:ring-2 focus:ring-dorado focus:border-dorado transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="motivo" class="block text-sm font-medium text-carbon mb-1.5">Motivo de consulta *</label>
+                                <select id="motivo" name="motivo" required class="w-full px-4 py-3 rounded-xl border border-bosque/20 bg-crema/40 text-carbon text-sm focus:outline-none focus:ring-2 focus:ring-dorado focus:border-dorado transition-colors">
+                                    <option value="">Selecciona una opción...</option>
+                                    <option value="registro">Información sobre registro de posesionarios</option>
+                                    <option value="asamblea">Consultas sobre asambleas y convocatorias</option>
+                                    <option value="ambiental">Participación en jornadas ambientales</option>
+                                    <option value="general">Atención general / Sugerencias</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="mensaje" class="block text-sm font-medium text-carbon mb-1.5">Mensaje *</label>
+                                <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Escribe aquí tu mensaje o consulta..." class="w-full px-4 py-3 rounded-xl border border-bosque/20 bg-crema/40 text-carbon text-sm focus:outline-none focus:ring-2 focus:ring-dorado focus:border-dorado transition-colors resize-y"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-bosque text-crema font-semibold text-sm hover:bg-pino transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-dorado focus:ring-offset-2">
+                                Enviar mensaje oficial
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 8. PIE DE PÁGINA INSTITUCIONAL                                      -->
+    <!-- =================================================================== -->
+    <footer class="bg-bosque text-crema border-t-4 border-dorado">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+                <!-- Escudo y Descripción -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-12 h-12 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="60" cy="60" r="57" fill="#1E3F20" stroke="#B89242" stroke-width="3"/>
+                            <circle cx="60" cy="60" r="51" fill="none" stroke="#B89242" stroke-width="1" stroke-dasharray="2 2"/>
+                            <clipPath id="clipEscudoFooter">
+                                <circle cx="60" cy="60" r="48"/>
+                            </clipPath>
+                            <g clip-path="url(#clipEscudoFooter)">
+                                <rect x="12" y="12" width="96" height="96" fill="#234825"/>
+                                <path d="M10 78 L35 50 L58 68 L84 44 L112 78 Z" fill="#2F5D34"/>
+                                <path d="M8 84 L45 58 L75 74 L112 56 L112 95 L8 95 Z" fill="#1E3F20"/>
+                                <path d="M24 92 Q42 86 60 92 T96 92" stroke="#FAF8F3" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.85"/>
+                                <rect x="57.5" y="27" width="5" height="34" rx="1" fill="#FAF8F3"/>
+                                <rect x="47" y="37" width="26" height="5" rx="1" fill="#FAF8F3"/>
+                            </g>
+                        </svg>
+                        <div>
+                            <p class="font-serif text-xl font-bold text-crema">AOPAO A.C.</p>
+                            <p class="text-xs text-dorado-claro uppercase tracking-wider">Azoyatla de Ocampo, Hidalgo</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-crema/75 leading-relaxed">
+                        Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C. Comprometidos con la defensa de nuestras raíces, territorio y patrimonio comunitario.
+                    </p>
+                </div>
+
+                <!-- Accesos Rápidos -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-dorado-claro mb-4">Accesos Rápidos</h4>
+                    <ul class="grid grid-cols-2 gap-2.5 text-sm text-crema/80">
+                        <li><a href="#inicio" class="hover:text-dorado-claro transition-colors">Inicio</a></li>
+                        <li><a href="#nosotros" class="hover:text-dorado-claro transition-colors">Quiénes Somos</a></li>
+                        <li><a href="#patrimonio" class="hover:text-dorado-claro transition-colors">Identidad y Entorno</a></li>
+                        <li><a href="#avisos" class="hover:text-dorado-claro transition-colors">Avisos Oficiales</a></li>
+                        <li><a href="#eventos" class="hover:text-dorado-claro transition-colors">Próximas Actividades</a></li>
+                        <li><a href="#contacto" class="hover:text-dorado-claro transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Lema y Ubicación -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold text-dorado-claro mb-4">Nuestra Tierra</h4>
+                    <p class="font-serif italic text-crema/90 text-sm mb-3">
+                        «Por nuestras raíces, nuestra tierra y el futuro de Azoyatla»
+                    </p>
+                    <p class="text-xs text-crema/70">
+                        Azoyatla de Ocampo, Municipio de Mineral de la Reforma, Estado de Hidalgo, México.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Línea inferior de derechos -->
+            <div class="mt-10 pt-6 border-t border-dorado/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-crema/65">
+                <p>&copy; <span id="current-year"></span> Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C. (AOPAO A.C.). Todos los derechos reservados.</p>
+                <p>Portal Oficial Comunitario</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- MODAL PARA LECTURA DE COMUNICADOS COMPLETOS                         -->
+    <!-- =================================================================== -->
+    <div id="aviso-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-carbon/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-crema rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-dorado/40">
+            <!-- Cabecera del Modal -->
+            <div class="sticky top-0 bg-bosque text-crema px-6 py-4 flex items-center justify-between border-b border-dorado/40">
+                <div class="flex items-center gap-2">
+                    <span id="modal-category" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-dorado text-bosque uppercase tracking-wide"></span>
+                    <span id="modal-date" class="text-xs text-crema/80"></span>
+                </div>
+                <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-crema/80 hover:text-crema hover:bg-pino/60 focus:outline-none" aria-label="Cerrar comunicado">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cuerpo del Modal -->
+            <div class="p-6 sm:p-8">
+                <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-bosque mb-4"></h3>
+                <div id="modal-body" class="space-y-4 text-sm sm:text-base text-carbon/90 leading-relaxed"></div>
+
+                <div class="mt-8 pt-5 border-t border-bosque/15 flex items-center justify-between">
+                    <span class="text-xs text-carbon/60 font-medium">Atentamente, Mesa Directiva AOPAO A.C.</span>
+                    <button id="modal-close-footer" type="button" class="px-5 py-2 rounded-xl bg-bosque text-crema text-sm font-semibold hover:bg-pino transition-colors">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- LÓGICA JAVASCRIPT (MENÚ, FILTROS, MODAL Y FORMULARIO)               -->
+    <!-- =================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Año actual en el pie de página
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 2. Menú hamburguesa móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconHamburger = document.getElementById('icon-hamburger');
+            const iconClose = document.getElementById('icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                iconHamburger.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+                mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 3. Datos de Avisos y Comunicados Oficiales
+            const avisosData = [
+                {
+                    id: 1,
+                    categoria: 'asambleas',
+                    categoriaLabel: 'Asambleas',
+                    fecha: '10 de Enero, 2027',
+                    titulo: 'Convocatoria a Primera Asamblea General Ordinaria 2027',
+                    resumen: 'Se convoca a todos los oriundos y posesionarios asociados a participar en la Primera Asamblea General Ordinaria para revisar el plan anual.',
+                    contenido: [
+                        'La Mesa Directiva de la Asociación de Oriundos Posesionarios de Azoyatla de Ocampo A.C. (AOPAO A.C.) convoca respetuosamente a todos sus integrantes a la Primera Asamblea General Ordinaria correspondiente al año 2027.',
+                        'La reunión se llevará a cabo el domingo 18 de enero a las 10:00 horas en el Auditorio Comunitario de Azoyatla de Ocampo, Mineral de la Reforma, Hidalgo.',
+                        'Orden del día: 1) Pase de lista y verificación de quórum; 2) Informe de actividades y seguimiento patrimonial; 3) Presentación del calendario de jornadas ambientales; 4) Asuntos generales.',
+                        'Agradecemos su puntual asistencia y participación comprometida por el bienestar de nuestra comunidad.'
+                    ]
+                },
+                {
+                    id: 2,
+                    categoria: 'actividades',
+                    categoriaLabel: 'Actividades',
+                    fecha: '05 de Enero, 2027',
+                    titulo: 'Jornada Comunitaria de Limpieza y Reforestación en Cerros y Manantiales',
+                    resumen: 'Invitamos a las familias de Azoyatla a sumarse a la faena de limpieza de senderos y conservación de nuestros manantiales.',
+                    contenido: [
+                        'Con el firme compromiso de cuidar el entorno natural que nos heredaron nuestros mayores, la AOPAO A.C. invita a toda la comunidad a participar en la Jornada Comunitaria de Limpieza y Mantenimiento.',
+                        'Punto de reunión: Acceso principal a la zona de manantiales, el próximo domingo 1 de febrero a las 08:30 horas.',
+                        'Realizaremos recolección de residuos, limpieza de brechas y revisión de zonas destinadas a la reforestación con especies nativas como pinos y magueyes.',
+                        'Se sugiere acudir con ropa cómoda, calzado adecuado, gorra, guantes de trabajo y agua para hidratación.'
+                    ]
+                },
+                {
+                    id: 3,
+                    categoria: 'comunidad',
+                    categoriaLabel: 'Comunidad',
+                    fecha: '28 de Diciembre, 2026',
+                    titulo: 'Información sobre Actualización del Registro de Posesionarios',
+                    resumen: 'Conoce los requisitos y fechas de atención para mantener actualizados tus datos dentro del padrón interno de la asociación.',
+                    contenido: [
+                        'Con el objetivo de fortalecer la comunicación oficial y mantener un registro ordenado de nuestra comunidad, informamos que permanece abierta la actualización del padrón de oriundos y posesionarios de la AOPAO A.C.',
+                        'Los interesados podrán acudir a la Mesa de Orientación el domingo 15 de febrero de 09:00 a 14:00 horas, o bien solicitar información previa mediante el formulario de contacto de este portal.',
+                        'Este trámite es estrictamente interno, voluntario y orientado a facilitar la entrega oportuna de avisos, convocatorias y reportes comunitarios.'
+                    ]
+                }
+            ];
+
+            const avisosGrid = document.getElementById('avisos-grid');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            function renderAvisos(filtro = 'todos') {
+                const filtrados = filtro === 'todos'
+                    ? avisosData
+                    : avisosData.filter(a => a.categoria === filtro);
+
+                avisosGrid.innerHTML = filtrados.map(aviso => `
+                    <article class="bg-white rounded-2xl border border-bosque/10 shadow-sm hover:shadow-md hover:border-dorado/40 transition-all flex flex-col justify-between p-6">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-bosque/10 text-bosque uppercase tracking-wide">${aviso.categoriaLabel}</span>
+                                <span class="text-xs text-carbon/60">${aviso.fecha}</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-bosque mb-3 leading-snug">${aviso.titulo}</h3>
+                            <p class="text-sm text-carbon/80 leading-relaxed mb-6">${aviso.resumen}</p>
+                        </div>
+                        <button type="button" data-id="${aviso.id}" class="open-modal-btn inline-flex items-center gap-2 text-sm font-semibold text-pino hover:text-dorado transition-colors self-start focus:outline-none">
+                            <span>Leer comunicado completo</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </button>
+                    </article>
+                `).join('');
+
+                // Asignar eventos a los botones recién renderizados
+                document.querySelectorAll('.open-modal-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = Number(btn.getAttribute('data-id'));
+                        const aviso = avisosData.find(item => item.id === id);
+                        if (aviso) openModal(aviso);
+                    });
+                });
+            }
+
+            // Manejo de pestañas de filtro
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-bosque', 'text-crema', 'font-semibold');
+                        b.classList.add('bg-white', 'text-carbon', 'border', 'border-bosque/15', 'font-medium');
+                    });
+                    btn.classList.remove('bg-white', 'text-carbon', 'border', 'border-bosque/15', 'font-medium');
+                    btn.classList.add('bg-bosque', 'text-crema', 'font-semibold');
+                    renderAvisos(btn.getAttribute('data-filter'));
+                });
+            });
+
+            // Render inicial
+            renderAvisos('todos');
+
+            // 4. Lógica del Modal de Comunicados
+            const modal = document.getElementById('aviso-modal');
+            const modalCategory = document.getElementById('modal-category');
+            const modalDate = document.getElementById('modal-date');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalCloseFooter = document.getElementById('modal-close-footer');
+
+            function openModal(aviso) {
+                modalCategory.textContent = aviso.categoriaLabel;
+                modalDate.textContent = aviso.fecha;
+                modalTitle.textContent = aviso.titulo;
+                modalBody.innerHTML = aviso.contenido.map(p => `<p>${p}</p>`).join('');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            modalCloseFooter.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            // 5. Validación y envío del Formulario de Contacto
+            const contactForm = document.getElementById('contact-form');
+            const formSuccess = document.getElementById('form-success');
+            const formError = document.getElementById('form-error');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formSuccess.classList.add('hidden');
+                formError.classList.add('hidden');
+
+                const nombre = document.getElementById('nombre').value.trim();
+                const contacto = document.getElementById('contacto-dato').value.trim();
+                const motivo = document.getElementById('motivo').value;
+                const mensaje = document.getElementById('mensaje').value.trim();
+
+                if (!nombre || !contacto || !motivo || mensaje.length < 5) {
+                    formError.classList.remove('hidden');
+                    return;
+                }
+
+                // Simulación de envío exitoso con confirmación visual
+                contactForm.reset();
+                formSuccess.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
